@@ -4,3 +4,14 @@ logs/
 .venv/
 .DS_Store
 .user.yml
+
+# --- Spark / локальные запуски ---
+checks.log
+check.log
+*.log
+__pycache__/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
+.ipynb_checkpoints/
