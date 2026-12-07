@@ -1,9 +1,3 @@
-"""Ежедневный пайплайн магазина: staging -> intermediate -> facts -> dimensions -> check.
-
-За каждый день из диапазона данных в iceberg.raw (2026-03-01 .. 2026-07-11) создаётся
-отдельный плановый запуск. Расчёт идемпотентен: facts и dimensions используют MERGE.
-"""
-
 from datetime import timedelta
 from pathlib import Path
 
@@ -30,14 +24,14 @@ def run_sql_file(file_name: str, day: str | None = None) -> None:
 
 @dag(
     dag_id="hw3_shop",
-    schedule="0 0 * * *",                                  # каждый день в полночь, считаем предыдущие сутки
-    start_date=pendulum.datetime(2026, 3, 1, tz="UTC"),    # первый день заказов в raw
-    end_date=pendulum.datetime(2026, 7, 11, tz="UTC"),     # последний день заказов в raw
-    catchup=True,                                          # догнать все прошлые периоды
-    max_active_runs=1,                                     # только один активный запуск
+    schedule="0 0 * * *",
+    start_date=pendulum.datetime(2026, 3, 1, tz="UTC"),
+    end_date=pendulum.datetime(2026, 7, 11, tz="UTC"),
+    catchup=True,
+    max_active_runs=1,
     default_args={
         "owner": "student",
-        "retries": 3,                                      # повторные попытки при временном сбое
+        "retries": 3,
         "retry_delay": timedelta(seconds=30),
     },
     tags=["hw3", "trino", "iceberg"],
